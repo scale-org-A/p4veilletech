@@ -1,0 +1,68 @@
+<mat-sidenav-container class="app-container">
+  <!-- Menu latéral (sidenav) -->
+  <mat-sidenav
+    #drawer
+    [mode]="isMobile ? 'over' : 'side'"
+    [opened]="!isMobile">
+    <mat-toolbar color="primary" class="user-toolbar">
+      <img
+        [src]="profileImage"
+        alt="Christophe Pierrès"
+        class="profile-photo"
+        [matTooltip]="tooltipMessage"
+        matTooltipPosition="below"
+        (mouseenter)="updateTooltipOnHover()"
+        (mouseleave)="resetTooltip()"
+        (click)="toggleImage()"/>
+      <div class="user-info">
+        <div class="user-name">Christophe Pierrès</div>
+        <div class="user-cert">Certifié Java et JEE depuis 25 ans</div>
+        <div class="user-contact">
+          <a href="tel:+33781425406">+33 (0) 781 425 406</a>
+        </div>
+        <div class="user-contact">
+          <a href="mailto:christophe@pierres.ovh">christophe&#64;pierres.ovh</a>
+        </div>
+      </div>
+
+    </mat-toolbar>
+
+
+    <mat-nav-list>
+      <a mat-list-item routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">About me !</a>
+      <a mat-list-item routerLink="/chat" routerLinkActive="active" matTooltip="Développé avec SpringAI (v0)" >Chatbot (RAG)</a>
+      <a mat-list-item routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Accueil</a>
+      <a mat-list-item routerLink="/architecture" routerLinkActive="active">Architectures</a>
+      <a mat-list-item routerLink="/test-overview" routerLinkActive="active">Typologies de test</a>
+      <a mat-list-item routerLink="/back" routerLinkActive="active">Back (Spring)</a>
+      <a mat-list-item routerLink="/front" routerLinkActive="active">Front (Angular)</a>
+      <a
+        mat-list-item
+        href="https://mdd.cpierres.dscloud.me/"
+        matTooltip="Réseau social le Monde des Développeurs pour échanger sur des sujets techniques"
+        target="_blank"
+      rel="noopener noreferrer"
+      >
+      MDD-Discutons !
+      </a>
+
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <!-- Contenu principal -->
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">
+      <button
+        mat-icon-button
+        (click)="toggleMenu()"
+        [style.display]="isMobile ? 'block' : 'none'">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span>Veille techno et Portfolio</span>
+    </mat-toolbar>
+    <!-- Zone où sera affiché le contenu au changement de page -->
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

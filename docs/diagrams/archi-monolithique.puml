@@ -1,0 +1,6 @@
+@startuml
+     package "Application Monolithique" {
+       [Frontend] -right-> [Backend]
+       [Backend] -right-> [Base de Données]
+     }
+@enduml
